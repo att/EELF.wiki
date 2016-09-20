@@ -32,10 +32,13 @@ The message skeletons are loaded from property files which constitute the resour
 For example, assume the base name was "Messages" and there is support for US English, UK English, and German, with the default language being US English. To set that up, you would create three property files, each containing the message text appropriate to the specific language. This would result in three files, something like:
 
 * 	Messages.properties
+
 This is the "default" resource file searched if none exist that match the requested locale
 * 	Messages_en-UK
+
 This message resource file is searched when the locale is Great Britain.
 * 	Messages_de
+
 This message resource is used if the current locale specifies German as the language. Since no country code is present, this resource file would be used for ANY country locale that specifies the German language.
  
 When a message is requested, the locale is examined to determine which resource file to use to obtain the message skeleton. If no resource file exists that matches the provided locale, then the default resource file (the one without any language or country code suffix) is used. All of the messages are present in each of the resource files, translated to the appropriate text for that specific language and/or country. It also means that any specific message identity be the same for the same message in all of the files.
